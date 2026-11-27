@@ -1,0 +1,24 @@
+{
+  "$Comment": "Arandanos benditos: +20% de velocidad de movimiento durante 75 s con destellos dorados. El +20% de salto lo aplica la interaccion LsgBlessedJump (Java), ya que los efectos no tienen multiplicador de salto.",
+  "ApplicationEffects": {
+    "MovementEffects": {
+      "SpeedMultiplier": 1.2
+    },
+    "Particles": [
+      {
+        "SystemId": "Block_Treasure_Sparks",
+        "TargetEntityPart": "Entity",
+        "TargetNodeName": "Chest",
+        "Color": "#ffd36b",
+        "PositionOffset": {
+          "Y": -0.5
+        }
+      }
+    ],
+    "WorldSoundEventId": "SFX_Potion_Drink_Success"
+  },
+  "Duration": 75.0,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false,
+  "StatusEffectIcon": "Icons/ItemsGenerated/Food_Blessed_Blueberries.png"
+}

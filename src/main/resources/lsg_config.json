@@ -1,5 +1,8 @@
 {
   "EnableWelcomeMessage": true,
   "AuthUrl": "http://localhost:8001",
-  "CoreApiUrl": "http://localhost:8012"
+  "CoreApiUrl": "http://localhost:8012",
+  "AppApiUrl": "http://localhost:3333",
+  "AppVideogameName": "Hytale",
+  "EnableRewardAdapter": true
 }

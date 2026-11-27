@@ -3,6 +3,7 @@ package dev.hytalemodding.api;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import dev.hytalemodding.LsgPlugin;
+import dev.hytalemodding.config.LsgConfig;
 import dev.hytalemodding.models.LoginResponse;
 
 import java.net.URI;
@@ -22,10 +23,10 @@ public class LsgApiClient {
     private String coreApiBaseUrl;
 
     public LsgApiClient() {
-        this("http://localhost:8001", "http://localhost:8012");
+        this(LsgConfig.DEFAULT_AUTH_URL, LsgConfig.DEFAULT_CORE_API_URL);
         if (LsgPlugin.getConfig() != null && LsgPlugin.getConfig().get() != null) {
-            this.authBaseUrl = LsgPlugin.getConfig().get().getAuthUrl();
-            this.coreApiBaseUrl = LsgPlugin.getConfig().get().getCoreApiUrl();
+            this.authBaseUrl = sanitizeUrl(LsgPlugin.getConfig().get().getAuthUrl());
+            this.coreApiBaseUrl = sanitizeUrl(LsgPlugin.getConfig().get().getCoreApiUrl());
         }
     }
 
@@ -45,17 +46,23 @@ public class LsgApiClient {
     }
 
     public String getAuthBaseUrl() {
-        if (LsgPlugin.getConfig() != null && LsgPlugin.getConfig().get() != null) {
-            return sanitizeUrl(LsgPlugin.getConfig().get().getAuthUrl());
-        }
         return authBaseUrl;
     }
 
     public String getCoreApiBaseUrl() {
-        if (LsgPlugin.getConfig() != null && LsgPlugin.getConfig().get() != null) {
-            return sanitizeUrl(LsgPlugin.getConfig().get().getCoreApiUrl());
-        }
         return coreApiBaseUrl;
+    }
+
+    /**
+     * Petición autenticada. Con LSG Client el token es null: la API local usa la
+     * sesión abierta en la app e ignora la cabecera Authorization.
+     */
+    private HttpRequest.Builder authorized(String url, String accessToken) {
+        HttpRequest.Builder builder = HttpRequest.newBuilder().uri(URI.create(url));
+        if (accessToken != null && !accessToken.isBlank()) {
+            builder.header("Authorization", "Bearer " + accessToken);
+        }
+        return builder;
     }
 
     public CompletableFuture<LoginResponse> login(String username, String password) {
@@ -132,9 +139,7 @@ public class LsgApiClient {
     }
 
     public CompletableFuture<String> getPlayerCoreProfile(String accessToken, int playerId) {
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(getCoreApiBaseUrl() + "/players/" + playerId))
-                .header("Authorization", "Bearer " + accessToken)
+        HttpRequest request = authorized(getCoreApiBaseUrl() + "/players/" + playerId, accessToken)
                 .header("Accept", "application/json")
                 .timeout(Duration.ofSeconds(6))
                 .GET()
@@ -152,9 +157,7 @@ public class LsgApiClient {
 
     public CompletableFuture<java.util.List<dev.hytalemodding.models.PlayerAttributePoints>> getPlayerAttributePoints(String accessToken, int playerId) {
         String url = getCoreApiBaseUrl() + "/players/" + playerId + "/attributes/points";
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(url))
-                .header("Authorization", "Bearer " + accessToken)
+        HttpRequest request = authorized(url, accessToken)
                 .header("Accept", "application/json")
                 .timeout(Duration.ofSeconds(6))
                 .GET()
@@ -182,9 +185,7 @@ public class LsgApiClient {
             json.addProperty("reason", reason);
         }
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(url))
-                .header("Authorization", "Bearer " + accessToken)
+        HttpRequest request = authorized(url, accessToken)
                 .header("Content-Type", "application/json")
                 .header("Accept", "application/json")
                 .timeout(Duration.ofSeconds(6))

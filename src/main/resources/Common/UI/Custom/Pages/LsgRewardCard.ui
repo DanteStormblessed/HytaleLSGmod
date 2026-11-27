@@ -1,0 +1,79 @@
+// Ficha de recompensa de la grilla del catalogo (se instancia desde LsgMainPage
+// con append("#RewardList", "Pages/LsgRewardCard.ui")).
+// Solo muestra lo esencial: icono, nombre, costo y si alcanza; el detalle
+// (descripcion y efectos) vive en el panel derecho.
+
+Group {
+  Anchor: (Width: 200, Height: 222, Right: 12, Bottom: 12);
+  LayoutMode: Full;
+
+  Button #Card {
+    LayoutMode: Top;
+    Style: (
+      Default: (Background: #141d27),
+      Hovered: (Background: #1b2836),
+      Pressed: (Background: #111821)
+    );
+
+    // Franja superior con el color de la dimension
+    Group #DimBar {
+      Anchor: (Height: 4);
+      Background: #8fa3b8;
+    }
+
+    Group #IconRow {
+      Anchor: (Height: 96, Top: 12);
+      LayoutMode: Middle;
+
+      Group #IconFrame {
+        Anchor: (Width: 88, Height: 88);
+        Background: (TexturePath: "../Common/IngredientSlot.png", Border: 24);
+        LayoutMode: Full;
+
+        ItemIcon #Icon {
+          Anchor: (Full: 10);
+        }
+      }
+    }
+
+    Label #Name {
+      Anchor: (Height: 40, Top: 8, Horizontal: 10);
+      Text: "";
+      Style: (FontSize: 14, RenderBold: true, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true);
+    }
+
+    Group #CostRow {
+      Anchor: (Height: 24, Top: 4);
+      LayoutMode: CenterMiddle;
+
+      Label #Cost {
+        Anchor: (Width: 90);
+        Text: "";
+        Style: (FontSize: 18, RenderBold: true, FontName: "Secondary", TextColor: #ffd36b, HorizontalAlignment: End, VerticalAlignment: Center);
+      }
+
+      Label #Category {
+        Anchor: (Width: 90, Left: 8);
+        Text: "";
+        Style: (FontSize: 11, RenderBold: true, RenderUppercase: true, TextColor: #8fa3b8, VerticalAlignment: Center);
+      }
+    }
+
+    Label #Badge {
+      Anchor: (Height: 20, Top: 4);
+      Text: "";
+      Style: (FontSize: 11, RenderBold: true, TextColor: #8fa3b8, HorizontalAlignment: Center, VerticalAlignment: Center);
+    }
+
+    // Marca de la ficha seleccionada
+    Group {
+      FlexWeight: 1;
+    }
+
+    Group #SelectedBar {
+      Anchor: (Height: 3);
+      Background: #e8a93b;
+      Visible: false;
+    }
+  }
+}

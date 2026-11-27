@@ -14,15 +14,30 @@ import com.hypixel.hytale.server.core.ui.builder.EventData;
 import com.hypixel.hytale.server.core.ui.builder.UICommandBuilder;
 import com.hypixel.hytale.server.core.ui.builder.UIEventBuilder;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.Universe;
+import com.hypixel.hytale.server.core.universe.world.World;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import dev.hytalemodding.LsgPlugin;
 import dev.hytalemodding.api.LsgApiClient;
+import dev.hytalemodding.api.LsgAppClient;
+import dev.hytalemodding.models.LoginResponse;
 import dev.hytalemodding.session.LsgSessionManager;
+import dev.hytalemodding.util.LsgMessage;
 
 import javax.annotation.Nonnull;
+import java.util.concurrent.CompletableFuture;
 
+/**
+ * Inicio de sesión doble:
+ *  - Opción 1 (LSG Client): vincula al jugador con la sesión de la app de escritorio;
+ *    los canjes se hacen desde el panel F3 de la app y llegan al juego por el adaptador.
+ *  - Opción 2 (mod): usuario y contraseña contra los servicios configurados y canje
+ *    desde la interfaz propia del mod.
+ */
 public class LsgLoginPage extends InteractiveCustomUIPage<LsgLoginPage.PageEventData> {
 
     private final LsgApiClient apiClient;
+    private volatile boolean connectingApp = false;
 
     public LsgLoginPage(@Nonnull PlayerRef playerRef, @Nonnull LsgApiClient apiClient) {
         super(playerRef, CustomPageLifetime.CanDismiss, PageEventData.CODEC);
@@ -56,11 +71,13 @@ public class LsgLoginPage extends InteractiveCustomUIPage<LsgLoginPage.PageEvent
                         .append("@Password", "#PasswordField.Value")
         );
 
-        // Evento al presionar botón Cancelar
+        // Evento al presionar "Conectar con LSG Client" (envía también los campos por si la app no tiene sesión)
         eventBuilder.addEventBinding(
                 CustomUIEventBindingType.Activating,
-                "#CancelButton",
-                EventData.of("Action", "Cancel")
+                "#AppButton",
+                EventData.of("Action", "App")
+                        .append("@Username", "#UsernameField.Value")
+                        .append("@Password", "#PasswordField.Value")
         );
 
         // Evento al presionar el botón X de la ventana
@@ -91,6 +108,11 @@ public class LsgLoginPage extends InteractiveCustomUIPage<LsgLoginPage.PageEvent
         System.out.println("[LSG UI] Evento decodificado: Action=" + data.getAction());
         if ("Cancel".equalsIgnoreCase(data.getAction())) {
             this.close();
+            return;
+        }
+
+        if ("App".equalsIgnoreCase(data.getAction())) {
+            connectWithApp(data.getUsername(), data.getPassword());
             return;
         }
 
@@ -147,6 +169,84 @@ public class LsgLoginPage extends InteractiveCustomUIPage<LsgLoginPage.PageEvent
                         return null;
                     });
         }
+    }
+
+    // =====================================================================
+    // Opción 1: LSG Client
+    // =====================================================================
+
+    private void connectWithApp(String username, String password) {
+        LsgAppClient appClient = LsgPlugin.getAppClient();
+        if (appClient == null || connectingApp) return;
+        connectingApp = true;
+
+        final String user = username != null ? username.trim() : "";
+        final String pass = password != null ? password : "";
+        setStatus("Buscando LSG Client en " + appClient.getBaseUrl() + "...");
+
+        appClient.isOnline()
+                .thenCompose(online -> {
+                    if (!online) {
+                        throw new IllegalStateException("No se encontro LSG Client. Abre la app de escritorio e intenta de nuevo.");
+                    }
+                    return appClient.whoAmI().thenApply(LoginResponse::forAppPlayer)
+                            .exceptionallyCompose(ex -> {
+                                if (!(rootCause(ex) instanceof LsgAppClient.NoAppSessionException)) {
+                                    return CompletableFuture.failedFuture(ex);
+                                }
+                                // La app está abierta pero sin sesión: usamos los datos del formulario.
+                                if (user.isEmpty() || pass.isBlank()) {
+                                    return CompletableFuture.failedFuture(new IllegalStateException(
+                                            "LSG Client no tiene sesion. Inicia sesion en la app, o escribe tus datos abajo y vuelve a presionar 'Conectar con LSG Client'."));
+                                }
+                                setStatus("Iniciando sesion en LSG Client...");
+                                return appClient.login(user, pass);
+                            });
+                })
+                .thenAccept(session -> {
+                    connectingApp = false;
+                    dev.hytalemodding.models.Player player = session.getPlayer();
+                    if (player == null) throw new IllegalStateException("LSG Client no devolvio los datos del jugador.");
+                    LsgSessionManager.getInstance().setAppSession(playerRef, session);
+
+                    String name = player.getName() != null ? player.getName() : user;
+                    playerRef.sendMessage(LsgMessage.format("§a[LSG] Vinculado a LSG Client como " + name + "."));
+                    if (LsgPlugin.isRewardAdapterRunning()) {
+                        playerRef.sendMessage(LsgMessage.format("§b[LSG] Presiona §eF3§b para abrir el panel de LSG Client y canjear tus recompensas."));
+                    } else {
+                        playerRef.sendMessage(LsgMessage.format("§c[LSG] El receptor de canjes (puerto 7878) no esta activo: los canjes de F3 no llegaran al juego. Revisa la consola del servidor."));
+                    }
+                    closeOnWorldThread();
+                })
+                .exceptionally(ex -> {
+                    connectingApp = false;
+                    Throwable cause = rootCause(ex);
+                    String msg = cause.getMessage();
+                    if (msg == null || msg.isBlank() || cause instanceof java.net.ConnectException) {
+                        msg = "No se pudo conectar con LSG Client.";
+                    }
+                    System.err.println("[LSG UI] Error vinculando LSG Client: " + msg);
+                    setStatus(LsgMessage.stripColor(msg));
+                    return null;
+                });
+    }
+
+    /** close() exige el hilo del mundo; los callbacks HTTP corren en el pool común. */
+    private void closeOnWorldThread() {
+        World world = playerRef.getWorldUuid() != null ? Universe.get().getWorld(playerRef.getWorldUuid()) : null;
+        if (world != null) world.execute(this::close);
+    }
+
+    private void setStatus(String text) {
+        UICommandBuilder cmd = new UICommandBuilder();
+        cmd.set("#StatusLabel.Text", text);
+        sendUpdate(cmd, false);
+    }
+
+    private static Throwable rootCause(Throwable ex) {
+        Throwable cause = ex;
+        while (cause.getCause() != null && cause.getCause() != cause) cause = cause.getCause();
+        return cause;
     }
 
     public static class PageEventData {

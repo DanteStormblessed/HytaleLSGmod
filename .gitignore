@@ -12,3 +12,6 @@ run/
 .vscode
 *.bak
 *.class
+# Respaldos de editores de texturas y perfiles generados en ejecucion
+*~
+src/main/resources/profiles/

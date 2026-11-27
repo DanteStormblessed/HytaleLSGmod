@@ -1,27 +1,27 @@
 {
   "Parent": "Potion_Template",
   "TranslationProperties": {
-    "Name": "Poción de Maná Infinito",
-    "Description": "Otorga maná infinito durante 10 segundos."
+    "Name": "server.items.Potion_Mana_SuperRegen.name",
+    "Description": "server.items.Potion_Mana_SuperRegen.description"
   },
   "Quality": "Legendary",
-  "Icon": "Icons/ItemsGenerated/Potion_Mana_Custom.png",
+  "Icon": "Icons/ItemsGenerated/Potion_Mana_SuperRegen.png",
   "MaxStack": 10,
   "InteractionVars": {
     "Effect": {
       "Interactions": [
         {
           "Type": "ApplyEffect",
-          "EffectId": "Custom_Mana_Infinite"
+          "EffectId": "LSG_Mana_SuperRegen"
         }
       ]
     }
   },
   "BlockType": {
-    "CustomModel": "Items/Potion_Stamina_Super/model.blockymodel",
+    "CustomModel": "Items/Potion_Mana_Super/potion_mana_super.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Items/Potion_Stamina_Super/texture.png",
+        "Texture": "Items/Potion_Mana_Super/potion_mana_super.png",
         "Weight": 1
       }
     ],
@@ -51,6 +51,18 @@
           "Alchemy_Potions"
         ]
       }
+    ]
+  },
+  "IconProperties": {
+    "Scale": 0.65,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -22
     ]
   }
 }

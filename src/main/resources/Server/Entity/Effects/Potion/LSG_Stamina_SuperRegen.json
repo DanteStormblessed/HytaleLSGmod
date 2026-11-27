@@ -1,12 +1,13 @@
 {
-  "$Comment": "Efecto de stamina infinita durante 10 segundos",
+  "$Comment": "Super regeneracion de stamina: 20% de la stamina maxima por segundo durante 20 s (vanilla: +5 por segundo durante 15 s)",
   "StatModifiers": {
-    "Stamina": 1000.0
+    "Stamina": 20
   },
-  "DamageCalculatorCooldown": 0.1,
-  "Duration": 10.0,
+  "ValueType": "Percent",
+  "DamageCalculatorCooldown": 1,
+  "Duration": 20.05,
   "OverlapBehavior": "Overwrite",
-  "StatusEffectIcon": "Icons/ItemsGenerated/Potion_Stamina_Custom.png",
+  "StatusEffectIcon": "Icons/ItemsGenerated/Potion_Stamina_SuperRegen.png",
   "ApplicationEffects": {
     "Particles": [
       {

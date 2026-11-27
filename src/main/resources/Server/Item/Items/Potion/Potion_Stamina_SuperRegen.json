@@ -1,27 +1,27 @@
 {
   "Parent": "Potion_Template",
   "TranslationProperties": {
-    "Name": "Poción de Stamina Infinita",
-    "Description": "Otorga stamina infinita durante 10 segundos."
+    "Name": "server.items.Potion_Stamina_SuperRegen.name",
+    "Description": "server.items.Potion_Stamina_SuperRegen.description"
   },
   "Quality": "Legendary",
-  "Icon": "Icons/ItemsGenerated/Potion_Stamina_Custom.png",
+  "Icon": "Icons/ItemsGenerated/Potion_Stamina_SuperRegen.png",
   "MaxStack": 10,
   "InteractionVars": {
     "Effect": {
       "Interactions": [
         {
           "Type": "ApplyEffect",
-          "EffectId": "Custom_Stamina_Infinite"
+          "EffectId": "LSG_Stamina_SuperRegen"
         }
       ]
     }
   },
   "BlockType": {
-    "CustomModel": "Items/Potion_Stamina_Super/model.blockymodel",
+    "CustomModel": "Items/Potion_Stamina_Super/potion_stamina_super.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Items/Potion_Stamina_Super/texture.png",
+        "Texture": "Items/Potion_Stamina_Super/potion_stamina_super.png",
         "Weight": 1
       }
     ],
@@ -51,6 +51,18 @@
           "Alchemy_Potions"
         ]
       }
+    ]
+  },
+  "IconProperties": {
+    "Scale": 0.58823,
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ],
+    "Translation": [
+      0,
+      -18
     ]
   }
 }

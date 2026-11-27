@@ -1,11 +1,15 @@
 $C = "../Common.ui";
 
+// Inicio de sesion doble: dos opciones lado a lado.
+//   Izquierda -> LSG Client (sesion de la app de escritorio, canje con F3)
+//   Derecha   -> Interfaz del mod (usuario y contrasena, canje en la Estatua)
+
 $C.@PageOverlay #LoginPage {
   LayoutMode: Middle;
 
   $C.@DecoratedContainer {
     @CloseButton = true;
-    Anchor: (Width: 480, Height: 440);
+    Anchor: (Width: 940, Height: 500);
 
     #Title {
       $C.@Title {
@@ -15,66 +19,158 @@ $C.@PageOverlay #LoginPage {
 
     #Content {
       LayoutMode: Top;
-      Padding: (Full: 20);
+      Padding: (Full: 24);
 
       Label #SubtitleLabel {
-        Anchor: (Height: 20, Bottom: 12);
-        Text: "Inicia sesion para sincronizar tus puntos";
-        Style: (FontSize: 13, TextColor: #96a9be, HorizontalAlignment: Center);
+        Anchor: (Height: 24, Bottom: 18);
+        Text: "Elige como quieres conectarte";
+        Style: (FontSize: 16, TextColor: #c9d6e2, HorizontalAlignment: Center);
       }
 
-      $C.@ContentSeparator {
-        @Anchor = (Bottom: 14);
-      }
+      Group #Options {
+        FlexWeight: 1;
+        LayoutMode: Left;
 
-      Label #UsernameLabel {
-        Anchor: (Height: 20, Bottom: 4);
-        Text: "Correo institucional / Usuario:";
-        Style: (FontSize: 13, TextColor: #e3fffc, RenderBold: true);
-      }
+        // ---------- Opcion 1: LSG Client ----------
+        Group #AppOption {
+          FlexWeight: 1;
+          Background: #101820;
+          Padding: (Full: 22);
+          LayoutMode: Top;
 
-      TextField #UsernameField {
-        Anchor: (Height: 38, Bottom: 12);
-        Background: $C.@InputBoxBackground;
-        Style: (...$C.@DefaultInputFieldStyle, FontSize: 14, TextColor: #d6e4ee);
-        Padding: (Horizontal: 10);
-      }
+          Group {
+            Anchor: (Height: 4, Bottom: 16);
+            Background: #4efaff;
+          }
 
-      Label #PasswordLabel {
-        Anchor: (Height: 20, Bottom: 4);
-        Text: "Contrasena:";
-        Style: (FontSize: 13, TextColor: #e3fffc, RenderBold: true);
-      }
+          Label #AppHeader {
+            Anchor: (Height: 28);
+            Text: "LSG CLIENT";
+            Style: (FontSize: 20, RenderBold: true, FontName: "Secondary", TextColor: #4efaff);
+          }
 
-      TextField #PasswordField {
-        Anchor: (Height: 38, Bottom: 12);
-        Background: $C.@InputBoxBackground;
-        Style: (...$C.@DefaultInputFieldStyle, FontSize: 14, TextColor: #d6e4ee);
-        Padding: (Horizontal: 10);
-        PasswordChar: "*";
+          Label #AppTag {
+            Anchor: (Height: 20, Bottom: 14);
+            Text: "App de escritorio";
+            Style: (FontSize: 13, TextColor: #77879d);
+          }
+
+          Label #AppDescription {
+            Anchor: (Height: 44);
+            Text: "Usa la sesion abierta en la app y canjea con F3 sin salir del juego.";
+            Style: (FontSize: 14, TextColor: #c9d6e2, Wrap: true);
+          }
+
+          Group {
+            FlexWeight: 1;
+          }
+
+          Group #AppButtonGroup {
+            Anchor: (Height: 46);
+            LayoutMode: Left;
+
+            $C.@TextButton #AppButton {
+              FlexWeight: 1;
+              Text: "Conectar con LSG Client";
+            }
+          }
+        }
+
+        // Separador vertical "o"
+        Group #OptionsDivider {
+          Anchor: (Width: 56);
+          LayoutMode: Top;
+
+          Group {
+            FlexWeight: 1;
+            LayoutMode: Middle;
+
+            Group {
+              Anchor: (Width: 1, Height: 150);
+              Background: #2b3a4a;
+            }
+          }
+
+          Label {
+            Anchor: (Height: 28);
+            Text: "o";
+            Style: (FontSize: 16, RenderBold: true, TextColor: #77879d, HorizontalAlignment: Center, VerticalAlignment: Center);
+          }
+
+          Group {
+            FlexWeight: 1;
+            LayoutMode: Middle;
+
+            Group {
+              Anchor: (Width: 1, Height: 150);
+              Background: #2b3a4a;
+            }
+          }
+        }
+
+        // ---------- Opcion 2: interfaz del mod ----------
+        Group #ModOption {
+          FlexWeight: 1;
+          Background: #101820;
+          Padding: (Full: 22);
+          LayoutMode: Top;
+
+          Group {
+            Anchor: (Height: 4, Bottom: 16);
+            Background: #e8a93b;
+          }
+
+          Label #ModHeader {
+            Anchor: (Height: 28);
+            Text: "INTERFAZ DEL MOD";
+            Style: (FontSize: 20, RenderBold: true, FontName: "Secondary", TextColor: #e8a93b);
+          }
+
+          Label #ModTag {
+            Anchor: (Height: 20, Bottom: 14);
+            Text: "Canjea en la Estatua de LifeSync";
+            Style: (FontSize: 13, TextColor: #77879d);
+          }
+
+          TextField #UsernameField {
+            Anchor: (Height: 40, Bottom: 10);
+            Background: $C.@InputBoxBackground;
+            Style: (...$C.@DefaultInputFieldStyle, FontSize: 14, TextColor: #d6e4ee);
+            PlaceholderText: "Correo";
+            PlaceholderStyle: $C.@DefaultInputFieldPlaceholderStyle;
+            Padding: (Horizontal: 10);
+          }
+
+          TextField #PasswordField {
+            Anchor: (Height: 40);
+            Background: $C.@InputBoxBackground;
+            Style: (...$C.@DefaultInputFieldStyle, FontSize: 14, TextColor: #d6e4ee);
+            PlaceholderText: "Contrasena";
+            PlaceholderStyle: $C.@DefaultInputFieldPlaceholderStyle;
+            Padding: (Horizontal: 10);
+            PasswordChar: "*";
+          }
+
+          Group {
+            FlexWeight: 1;
+          }
+
+          Group #ButtonGroup {
+            Anchor: (Height: 46);
+            LayoutMode: Left;
+
+            $C.@TextButton #LoginButton {
+              FlexWeight: 1;
+              Text: "Iniciar Sesion";
+            }
+          }
+        }
       }
 
       Label #StatusLabel {
-        Anchor: (Height: 22, Bottom: 12);
+        Anchor: (Height: 40, Top: 14);
         Text: "";
-        Style: (FontSize: 12, TextColor: #e8a93b, HorizontalAlignment: Center);
-      }
-
-      Group #ButtonGroup {
-        Anchor: (Height: 44);
-        LayoutMode: Left;
-
-        $C.@TextButton #LoginButton {
-          @Anchor = (Right: 6);
-          FlexWeight: 1;
-          Text: "Iniciar Sesion";
-        }
-
-        $C.@SecondaryTextButton #CancelButton {
-          @Anchor = (Left: 6);
-          FlexWeight: 1;
-          Text: "Cancelar";
-        }
+        Style: (FontSize: 13, TextColor: #e8a93b, HorizontalAlignment: Center, VerticalAlignment: Center, Wrap: true);
       }
     }
   }

@@ -1,27 +1,27 @@
 {
   "Parent": "Potion_Template",
   "TranslationProperties": {
-    "Name": "Poción de Vida Infinita",
-    "Description": "Otorga invulnerabilidad y vida infinita durante 10 segundos."
+    "Name": "server.items.Potion_Health_SuperRegen.name",
+    "Description": "server.items.Potion_Health_SuperRegen.description"
   },
   "Quality": "Legendary",
-  "Icon": "Icons/ItemsGenerated/Potion_Health_Custom.png",
+  "Icon": "Icons/ItemsGenerated/Potion_Health_SuperRegen.png",
   "MaxStack": 10,
   "InteractionVars": {
     "Effect": {
       "Interactions": [
         {
           "Type": "ApplyEffect",
-          "EffectId": "Custom_Health_Infinite"
+          "EffectId": "LSG_Health_SuperRegen"
         }
       ]
     }
   },
   "BlockType": {
-    "CustomModel": "Items/Potion_Stamina_Super/model.blockymodel",
+    "CustomModel": "Items/Potion_Health_Super/potion_health_super.blockymodel",
     "CustomModelTexture": [
       {
-        "Texture": "Items/Potion_Stamina_Super/texture.png",
+        "Texture": "Items/Potion_Health_Super/potion_health_super.png",
         "Weight": 1
       }
     ],
@@ -51,6 +51,18 @@
           "Alchemy_Potions"
         ]
       }
+    ]
+  },
+  "IconProperties": {
+    "Scale": 0.7,
+    "Rotation": [
+      16,
+      42,
+      13
+    ],
+    "Translation": [
+      0,
+      -18
     ]
   }
 }

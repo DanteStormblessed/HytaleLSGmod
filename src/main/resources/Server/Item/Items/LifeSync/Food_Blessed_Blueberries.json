@@ -1,0 +1,81 @@
+{
+  "Parent": "Template_Fruit",
+  "TranslationProperties": {
+    "Name": "server.items.Food_Blessed_Blueberries.name",
+    "Description": "server.items.Food_Blessed_Blueberries.description"
+  },
+  "Quality": "Epic",
+  "Icon": "Icons/ItemsGenerated/Food_Blessed_Blueberries.png",
+  "IconProperties": {
+    "Scale": 1.3,
+    "Rotation": [
+      0,
+      72.185,
+      29.435
+    ],
+    "Translation": [
+      1.9,
+      -3
+    ]
+  },
+  "BlockType": {
+    "CustomModel": "Items/LifeSync/Blessed_Blueberries/blessed_blueberries.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Items/LifeSync/Blessed_Blueberries/blessed_blueberries.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#ffd36b",
+    "HitboxType": "Plant_Small",
+    "CustomModelScale": 0.75,
+    "TextureComputedColor": "#803E20",
+    "Light": {
+      "Color": "#552"
+    },
+    "Particles": [
+      {
+        "SystemId": "Block_Treasure_Sparks",
+        "PositionOffset": {
+          "Y": 0.1
+        },
+        "Color": "#ffd36b"
+      }
+    ]
+  },
+  "InteractionVars": {
+    "Consume_Charge": {
+      "Interactions": [
+        {
+          "Parent": "Consume_Charge_Food_T1_Inner",
+          "Effects": {
+            "ItemAnimationId": "Consume",
+            "Particles": [
+              {
+                "SystemId": "Food_Eat",
+                "Color": "#ffd36b",
+                "TargetNodeName": "Mouth",
+                "TargetEntityPart": "Entity"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Effect": {
+      "Interactions": [
+        {
+          "Type": "ApplyEffect",
+          "EffectId": "LSG_Blessed_Blueberries"
+        },
+        {
+          "Type": "LsgBlessedJump",
+          "JumpMultiplier": 1.2,
+          "DurationSeconds": 75
+        }
+      ]
+    }
+  },
+  "MaxStack": 25,
+  "Scale": 1.2
+}

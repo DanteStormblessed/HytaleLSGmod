@@ -7,6 +7,17 @@ public class LoginResponse {
     private String expires_at;
     private Player player;
 
+    /**
+     * Sesión construida a partir del jugador activo en LSG Client (/whoami). No lleva
+     * token: la API local de la app usa su propia sesión.
+     */
+    public static LoginResponse forAppPlayer(Player player) {
+        LoginResponse response = new LoginResponse();
+        response.token_type = "app";
+        response.player = player;
+        return response;
+    }
+
     // Getters
     public String getAccessToken() { return access_token; }
     public String getTokenType() { return token_type; }

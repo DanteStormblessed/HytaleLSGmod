@@ -1,19 +1,22 @@
 {
-  "$Comment": "Efecto de maná infinito durante 10 segundos",
+  "$Comment": "Super regeneracion de mana: 12% de mana y 5% de energia de firma por segundo durante 20 s",
   "StatModifiers": {
-    "Mana": 1000.0,
-    "SignatureEnergy": 1000.0
+    "Mana": 12,
+    "SignatureEnergy": 5
   },
-  "DamageCalculatorCooldown": 0.1,
-  "Duration": 10.0,
+  "ValueType": "Percent",
+  "DamageCalculatorCooldown": 1,
+  "Duration": 20.05,
   "OverlapBehavior": "Overwrite",
-  "StatusEffectIcon": "Icons/ItemsGenerated/Potion_Mana_Custom.png",
+  "StatusEffectIcon": "Icons/ItemsGenerated/Potion_Mana_SuperRegen.png",
   "ApplicationEffects": {
-    "Particles": [
+    "WorldSoundEventId": "SFX_Potion_Drink_Success"
+  },
+  "StatModifierEffects": {
+    "WorldParticles": [
       {
         "SystemId": "Potion_Signature_Burst"
       }
-    ],
-    "WorldSoundEventId": "SFX_Potion_Drink_Success"
+    ]
   }
 }

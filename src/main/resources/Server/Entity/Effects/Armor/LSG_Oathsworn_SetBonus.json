@@ -1,0 +1,45 @@
+{
+  "$Comment": "Bonus del set completo de la Armadura del Juramento. Lo aplica y lo quita LsgOathswornSetBonusSystem (Java) mientras el jugador lleva las 4 piezas; el +8% de salto tambien lo aplica ese sistema. Valores por debajo de las pociones: +10% de dano, +8% de velocidad, 0.6%/s de vida y 3%/s de stamina. El aura de luz azul (LSG_Oathsworn_Aura, copia de Aura_Sphere con menos opacidad) sigue al jugador mientras dura el efecto.",
+  "Infinite": true,
+  "OverlapBehavior": "Overwrite",
+  "Debuff": false,
+  "StatusEffectIcon": "Icons/ItemsGenerated/Armor_Oathsworn_Chest.png",
+  "StatModifiers": {
+    "Health": 0.6,
+    "Stamina": 3
+  },
+  "ValueType": "Percent",
+  "DamageCalculatorCooldown": 1,
+  "OutgoingDamage": {
+    "Physical": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.1
+      }
+    ],
+    "Projectile": [
+      {
+        "CalculationType": "Percent",
+        "Amount": 0.1
+      }
+    ]
+  },
+  "ApplicationEffects": {
+    "MovementEffects": {
+      "SpeedMultiplier": 1.08
+    },
+    "Particles": [
+      {
+        "SystemId": "LSG_Oathsworn_Aura",
+        "TargetEntityPart": "Entity",
+        "PositionOffset": {
+          "X": 0,
+          "Y": 0,
+          "Z": -0.4
+        },
+        "ClearParticlesOnRemove": true
+      }
+    ],
+    "WorldSoundEventId": "SFX_Potion_Drink_Success"
+  }
+}

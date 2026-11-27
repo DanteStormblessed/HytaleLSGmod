@@ -1,0 +1,39 @@
+// Opcion del selector de foto de perfil (se instancia desde LsgMainPage
+// con append("#PortraitGrid", "Pages/LsgPortraitOption.ui")).
+
+Group {
+  Anchor: (Width: 118, Height: 120, Right: 8, Bottom: 8);
+  LayoutMode: Full;
+
+  Button #Option {
+    LayoutMode: Top;
+    Padding: (Full: 6);
+    Style: (
+      Default: (Background: #141d27),
+      Hovered: (Background: #223142),
+      Pressed: (Background: #111821)
+    );
+
+    Group {
+      Anchor: (Height: 84);
+      LayoutMode: Middle;
+
+      AssetImage #OptionImage {
+        Anchor: (Width: 80, Height: 80);
+        FallbackTexturePath: "UI/Custom/Pages/Memories/MissingIcon.png";
+      }
+    }
+
+    Label #OptionLabel {
+      Anchor: (Height: 16);
+      Text: "";
+      Style: (FontSize: 11, RenderBold: true, TextColor: #c9d6e2, HorizontalAlignment: Center);
+    }
+
+    Group #OptionSelected {
+      Anchor: (Height: 3, Top: 2);
+      Background: #e8a93b;
+      Visible: false;
+    }
+  }
+}

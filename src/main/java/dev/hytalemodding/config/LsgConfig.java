@@ -6,6 +6,13 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 
 public class LsgConfig {
 
+    public static final String DEFAULT_AUTH_URL = "http://localhost:8001";
+    public static final String DEFAULT_CORE_API_URL = "http://localhost:8012";
+    public static final String DEFAULT_APP_API_URL = "http://localhost:3333";
+    /** Puerto fijo en el que LSG Client busca el adaptador del videojuego. */
+    public static final int DEFAULT_ADAPTER_PORT = 7878;
+    public static final String DEFAULT_APP_VIDEOGAME_NAME = "Hytale";
+
     public static final BuilderCodec<LsgConfig> CODEC = BuilderCodec.builder(LsgConfig.class, LsgConfig::new)
             .append(
                 new KeyedCodec<>("EnableWelcomeMessage", Codec.BOOLEAN),
@@ -14,19 +21,37 @@ public class LsgConfig {
             ).add()
             .append(
                 new KeyedCodec<>("AuthUrl", Codec.STRING),
-                (cfg, s, extra) -> cfg.authUrl = (s != null && !s.isBlank()) ? s : "http://localhost:8001",
+                (cfg, s, extra) -> cfg.authUrl = (s != null && !s.isBlank()) ? s : DEFAULT_AUTH_URL,
                 (cfg, extra) -> cfg.authUrl
             ).add()
             .append(
                 new KeyedCodec<>("CoreApiUrl", Codec.STRING),
-                (cfg, s, extra) -> cfg.coreApiUrl = (s != null && !s.isBlank()) ? s : "http://localhost:8012",
+                (cfg, s, extra) -> cfg.coreApiUrl = (s != null && !s.isBlank()) ? s : DEFAULT_CORE_API_URL,
                 (cfg, extra) -> cfg.coreApiUrl
+            ).add()
+            .append(
+                new KeyedCodec<>("AppApiUrl", Codec.STRING),
+                (cfg, s, extra) -> cfg.appApiUrl = (s != null && !s.isBlank()) ? s : DEFAULT_APP_API_URL,
+                (cfg, extra) -> cfg.appApiUrl
+            ).add()
+            .append(
+                new KeyedCodec<>("AppVideogameName", Codec.STRING),
+                (cfg, s, extra) -> cfg.appVideogameName = (s != null && !s.isBlank()) ? s : DEFAULT_APP_VIDEOGAME_NAME,
+                (cfg, extra) -> cfg.appVideogameName
+            ).add()
+            .append(
+                new KeyedCodec<>("EnableRewardAdapter", Codec.BOOLEAN),
+                (cfg, b, extra) -> cfg.enableRewardAdapter = b == null || b,
+                (cfg, extra) -> cfg.enableRewardAdapter
             ).add()
             .build();
 
     private boolean enabledWelcomeMessage = true;
-    private String authUrl = "http://localhost:8001";
-    private String coreApiUrl = "http://localhost:8012";
+    private String authUrl = DEFAULT_AUTH_URL;
+    private String coreApiUrl = DEFAULT_CORE_API_URL;
+    private String appApiUrl = DEFAULT_APP_API_URL;
+    private String appVideogameName = DEFAULT_APP_VIDEOGAME_NAME;
+    private boolean enableRewardAdapter = true;
 
     public LsgConfig() {}
 
@@ -34,11 +59,28 @@ public class LsgConfig {
         return enabledWelcomeMessage;
     }
 
+    /** Servicio de autenticación usado por la interfaz del mod (Docker local por defecto). */
     public String getAuthUrl() {
-        return authUrl != null && !authUrl.isBlank() ? authUrl : "http://localhost:8001";
+        return authUrl != null && !authUrl.isBlank() ? authUrl : DEFAULT_AUTH_URL;
     }
 
+    /** API Core usada por la interfaz del mod (Docker local por defecto). */
     public String getCoreApiUrl() {
-        return coreApiUrl != null && !coreApiUrl.isBlank() ? coreApiUrl : "http://localhost:8012";
+        return coreApiUrl != null && !coreApiUrl.isBlank() ? coreApiUrl : DEFAULT_CORE_API_URL;
+    }
+
+    /** API local de LSG Client: un solo puerto que incluye auth y core. */
+    public String getAppApiUrl() {
+        return appApiUrl != null && !appApiUrl.isBlank() ? appApiUrl : DEFAULT_APP_API_URL;
+    }
+
+    /** Nombre (o parte del nombre) del videojuego registrado en LifeSync-Games. */
+    public String getAppVideogameName() {
+        return appVideogameName != null && !appVideogameName.isBlank() ? appVideogameName : DEFAULT_APP_VIDEOGAME_NAME;
+    }
+
+    /** Si es false no se levanta el servidor HTTP que recibe los canjes de LSG Client. */
+    public boolean isEnableRewardAdapter() {
+        return enableRewardAdapter;
     }
 }

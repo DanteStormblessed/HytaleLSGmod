@@ -1,0 +1,19 @@
+# Textos de los items de LifeSync-Games (los JSON de los items usan estas claves).
+items.Armor_Oathsworn_Head.name = Yelmo del Juramento
+items.Armor_Oathsworn_Head.description = Su visor brilla con una luz azul que se escapa como vapor en combate. Solo responde a quien jura proteger incluso a quienes no soporta.\n\n<color is="#7fdcff"><b>Conjunto completo del Juramento (4 piezas):</b></color>\n+10% de daño físico y a distancia\n+8% de velocidad y de salto\nRegenera 0,6% de vida y 3% de stamina por segundo\nUn aura de luz azul te rodea
+items.Armor_Oathsworn_Chest.name = Coraza del Juramento
+items.Armor_Oathsworn_Chest.description = Una flecha alada brilla en el pecho, apuntando al cielo. Pesa menos cuando hay alguien a quien proteger.\n\n<color is="#7fdcff"><b>Conjunto completo del Juramento (4 piezas):</b></color>\n+10% de daño físico y a distancia\n+8% de velocidad y de salto\nRegenera 0,6% de vida y 3% de stamina por segundo\nUn aura de luz azul te rodea
+items.Armor_Oathsworn_Hands.name = Guanteletes del Juramento
+items.Armor_Oathsworn_Hands.description = Placas vivas que se cierran solas sobre los dedos. En el interior lleva grabado: Primero la vida, después todo lo demás.\n\n<color is="#7fdcff"><b>Conjunto completo del Juramento (4 piezas):</b></color>\n+10% de daño físico y a distancia\n+8% de velocidad y de salto\nRegenera 0,6% de vida y 3% de stamina por segundo\nUn aura de luz azul te rodea
+items.Armor_Oathsworn_Legs.name = Grebas del Juramento
+items.Armor_Oathsworn_Legs.description = Recorridas por vetas de luz azul. Quien las forjó creía que el camino importa más que el destino.\n\n<color is="#7fdcff"><b>Conjunto completo del Juramento (4 piezas):</b></color>\n+10% de daño físico y a distancia\n+8% de velocidad y de salto\nRegenera 0,6% de vida y 3% de stamina por segundo\nUn aura de luz azul te rodea
+items.Potion_Health_SuperRegen.name = Poción de Super Regeneración de Vida
+items.Potion_Health_SuperRegen.description = Regenera el 12% de tu vida máxima cada segundo durante 20 segundos.
+items.Potion_Mana_SuperRegen.name = Poción de Super Regeneración de Maná
+items.Potion_Mana_SuperRegen.description = Regenera el 12% de tu maná y el 5% de tu energía de firma cada segundo durante 20 segundos.
+items.Potion_Stamina_SuperRegen.name = Poción de Super Regeneración de Stamina
+items.Potion_Stamina_SuperRegen.description = Regenera el 20% de tu stamina máxima cada segundo durante 20 segundos.
+items.Food_Blessed_Blueberries.name = Arándanos Benditos
+items.Food_Blessed_Blueberries.description = Bendecidos por tus hábitos reales. Al comerlos obtienes un 20% más de salto y velocidad de movimiento durante 75 segundos.
+items.LifeSync_Statue.name = Estatua de LifeSync
+items.LifeSync_Statue.description = Colócala en el mundo e interactúa con ella (F) para abrir el panel de LifeSync-Games: canjea recompensas con los puntos de tus hábitos reales y revisa tu perfil.
