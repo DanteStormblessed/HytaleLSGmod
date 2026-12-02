@@ -45,6 +45,25 @@ repositories {
     mavenCentral()
 }
 
+// Genera docs/admin/hytale-mechanics.json desde LsgRewardCatalog (lo que registra /lsg sync).
+// Correrla cada vez que cambie el catálogo y commitear el JSON.
+tasks.register<JavaExec>("exportMechanics") {
+    group = "lifesync"
+    description = "Exporta las mecanicas del catalogo para registrarlas en la BD de LifeSync-Games."
+    dependsOn("classes")
+    classpath = sourceSets["main"].output
+    mainClass.set("dev.hytalemodding.rewards.LsgMechanicsExport")
+    args(layout.projectDirectory.file("docs/admin/hytale-mechanics.json").asFile.absolutePath)
+    javaLauncher.set(javaToolchains.launcherFor {
+        languageVersion.set(JavaLanguageVersion.of(project.property("java_version").toString().toInt()))
+    })
+}
+
+// Datos locales de pruebas que no deben ir en el jar publicado (perfiles de jugadores, respaldos).
+tasks.named<ProcessResources>("processResources") {
+    exclude("profiles/**", "**/*.bak", "**/*~")
+}
+
 tasks.named<Jar>("jar") {
     archiveBaseName.set(project.property("mod_name").toString())
     archiveVersion.set(project.property("version").toString())

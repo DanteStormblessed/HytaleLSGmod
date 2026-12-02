@@ -120,10 +120,6 @@ public class LsgLoginPage extends InteractiveCustomUIPage<LsgLoginPage.PageEvent
             String username = data.getUsername();
             String password = data.getPassword();
 
-            System.out.println("[LSG UI] Procesando login: Username='" + username + "'" +
-                    ", Password length=" + (password != null ? password.length() : "null") +
-                    ", Es solo asteriscos? " + (password != null && password.matches("^\\*+$")));
-
             final String finalUsername = username != null ? username.trim() : "";
             final String finalPassword = password;
 

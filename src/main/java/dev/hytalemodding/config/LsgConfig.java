@@ -6,8 +6,8 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 
 public class LsgConfig {
 
-    public static final String DEFAULT_AUTH_URL = "http://localhost:8001";
-    public static final String DEFAULT_CORE_API_URL = "http://localhost:8012";
+    public static final String DEFAULT_AUTH_URL = "https://lsg.diinf.usach.cl/lsg-auth";
+    public static final String DEFAULT_CORE_API_URL = "https://lsg.diinf.usach.cl/lsg-core-api";
     public static final String DEFAULT_APP_API_URL = "http://localhost:3333";
     /** Puerto fijo en el que LSG Client busca el adaptador del videojuego. */
     public static final int DEFAULT_ADAPTER_PORT = 7878;
@@ -59,12 +59,12 @@ public class LsgConfig {
         return enabledWelcomeMessage;
     }
 
-    /** Servicio de autenticación usado por la interfaz del mod (Docker local por defecto). */
+    /** Servicio de autenticación usado por la interfaz del mod (producción por defecto; Docker local: http://localhost:8001). */
     public String getAuthUrl() {
         return authUrl != null && !authUrl.isBlank() ? authUrl : DEFAULT_AUTH_URL;
     }
 
-    /** API Core usada por la interfaz del mod (Docker local por defecto). */
+    /** API Core usada por la interfaz del mod (producción por defecto; Docker local: http://localhost:8012). */
     public String getCoreApiUrl() {
         return coreApiUrl != null && !coreApiUrl.isBlank() ? coreApiUrl : DEFAULT_CORE_API_URL;
     }

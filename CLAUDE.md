@@ -24,7 +24,7 @@ terminada**: hay que actualizar también la base de datos (ver checklist abajo) 
 Panel del mod (Estatua LifeSync)          LSG Client (app Electron, panel F3)
   |  login usuario/contraseña                |  sesión propia de la app
   v                                          v
-AuthUrl/CoreApiUrl (Docker 8001/8012)    API local de la app http://localhost:3333 (auth + core)
+AuthUrl/CoreApiUrl (prod por defecto)    API local de la app http://localhost:3333 (auth + core)
                                              |  1) POST /videogames/{id}/players/{pid}/redeem  (descuenta)
                                              |  2) POST http://localhost:7878/reward {reward_id} (avisa al mod)
                                              v
@@ -32,8 +32,11 @@ AuthUrl/CoreApiUrl (Docker 8001/8012)    API local de la app http://localhost:33
 ```
 
 - **Puntos por dimensión**: cada recompensa pertenece a una `LsgDimension` y **solo se paga con puntos de
-  esa dimensión**, tanto en el panel del mod (`LsgMainPage`, un único `DEBIT` sobre `dimension`) como en
-  LSG Client (la mecánica lleva `attribute_id`). Los saldos negativos cuentan como 0. El mod **no tiene
+  esa dimensión**, tanto en el panel del mod como en LSG Client (la mecánica lleva `attribute_id`).
+  El panel del mod (`LsgMainPage` -> `LsgApiClient.redeemReward`) usa el **mismo endpoint que LSG Client**:
+  busca el juego `AppVideogameName`, la mecánica con `options.reward_id` y hace
+  `POST /videogames/{id}/players/{pid}/redeem` (permitido al rol player). Si la mecánica no existe en la BD,
+  falla sin descontar. **No usar** `POST /players/{id}/points/adjust`: es solo admin/researcher/developer. Los saldos negativos cuentan como 0. El mod **no tiene
   niveles** (se quitaron para alinearse con LSG Client); la cabecera muestra el saldo de cada dimensión.
 - **UI del catálogo** (`LsgMain.ui` + `LsgRewardCard.ui`): grilla con scroll (`TopScrolling` > `LeftWrap`) y filtro
   por dimensión. Una recompensa nueva aparece sola en la grilla y en su filtro: no hay que tocar los `.ui`.
@@ -69,7 +72,10 @@ AuthUrl/CoreApiUrl (Docker 8001/8012)    API local de la app http://localhost:33
    - `dimension`: `LsgDimension` cuyos puntos se descuentan en el mod y en LSG Client
      (SOCIAL=1, FISICA=2, AFECTIVA=3, MENTAL=4; es el `options.attribute_id` de la mecánica).
    - `mechanicType`: uno de `buff`, `nerf`, `speed`, `health`, `economy`, `modifier` (otro valor = error en el core).
-3. **Compilar**: `./gradlew build` -> `build/libs/LifeSync-GamesMod-0.0.1.jar` (copiar a la carpeta de mods de Hytale).
+3. **Compilar**: `./gradlew build` -> `build/libs/LifeSync-Games-Mod-<version>.jar` (copiar a la carpeta de mods de Hytale).
+   Subir `version` en `gradle.properties`, correr `./gradlew updatePluginManifest` y anotar el cambio en `CHANGELOG.md`.
+   Correr `./gradlew exportMechanics` y commitear `docs/admin/hytale-mechanics.json` (lo usa el admin con
+   `scripts/register-mechanics.ps1`; guía en `docs/admin/REGISTRAR_MECANICAS.md`).
 4. **Registrar en la BD** (en cada ambiente que se use; ver "Ambientes"):
    - En el juego, con LSG Client logeado (rol admin, researcher o developer): `/lsg sync`.
    - Hace `GET /videogames?refresh=true`, crea el juego "Hytale" con `HytaleClient.exe` si no existe,
@@ -101,7 +107,7 @@ AuthUrl/CoreApiUrl (Docker 8001/8012)    API local de la app http://localhost:33
 | Ambiente | Cómo se elige | Hytale | Quién puede registrar mecánicas |
 |---|---|---|---|
 | Local Docker | Login de LSG Client -> "Local Docker" (`%APPDATA%\LSG Client\connection-profile.json` = `local`) | ID 26 — recompensas 1–8 registradas (2026-10-21). Armaduras 5–8 renombradas en el lugar a "… del Juramento" / `Armor_Oathsworn_*` (2026-11-07, `PUT` de mecánicas 35–38 y vínculos 38–41) | El usuario (cuenta `developer`) con `/lsg sync` |
-| Nube `https://lsg.diinf.usach.cl` | Login -> "Remote API" | ID 75 — **pendiente**: registrar las recompensas 1–8 (al 2026-10-21 no tiene mecánicas) | Solo un admin del equipo (Joaquín / Enrique); el usuario no tiene permisos |
+| Producción `https://lsg.diinf.usach.cl` (`/lsg-auth`, `/lsg-core-api`) — **default del mod** | Login -> "Remote API" | ID 75 — **pendiente**: registrar las recompensas 1–8 (al 2026-12-01 no tiene mecánicas) | Solo un admin del equipo LSG; el usuario no tiene permisos |
 
 - Cada ambiente tiene su propia BD: hay que sincronizar en ambos.
 - Contenedores locales: `lsg_db` (MySQL, BD `db_lsg`), `lsg_auth` (8001), `lsg_core_api` (8012).
@@ -111,7 +117,7 @@ AuthUrl/CoreApiUrl (Docker 8001/8012)    API local de la app http://localhost:33
   `ALTER TABLE videogame ADD COLUMN executable VARCHAR(255) NULL AFTER type;`
   Si se recrea el volumen de MySQL hay que volver a aplicarla.
 - En la BD local el atributo Linguistico (5) no tiene `point_dimension`: no acumula puntos.
-- Código del core para consultar endpoints/roles: `F:\Tesis\lsg-core-api-prod\app\api\` (`games.py`, `points.py`, `admin_config.py`).
+- Código del core para consultar endpoints/roles: repo `lsg-core-api-prod`, carpeta `app/api/` (`games.py`, `points.py`, `admin_config.py`).
 
 ## Herramientas de prueba
 
@@ -126,5 +132,15 @@ AuthUrl/CoreApiUrl (Docker 8001/8012)    API local de la app http://localhost:33
 
 ## Configuración (`lsg_config`)
 
-`AuthUrl` / `CoreApiUrl` (login del mod, Docker por defecto), `AppApiUrl` (LSG Client, `http://localhost:3333`),
-`AppVideogameName` (`Hytale`), `EnableRewardAdapter` (`true`).
+`AuthUrl` / `CoreApiUrl` (login del mod; producción por defecto, Docker local = `http://localhost:8001` / `8012`),
+`AppApiUrl` (LSG Client, `http://localhost:3333`), `AppVideogameName` (`Hytale`), `EnableRewardAdapter` (`true`).
+El archivo vive en la carpeta de datos del mod (`LifeSyncGames_LifeSyncGamesMod`); una config ya guardada
+no toma los nuevos defaults: hay que editarla o borrarla.
+
+## Publicación (CurseForge)
+
+- Identidad del manifest: `LifeSyncGames:LifeSyncGamesMod` (`manifest_group` / `mod_id` en `gradle.properties`).
+  **No cambiarla**: cambia la carpeta de datos y los usuarios pierden config y perfiles.
+- Textos, logo 400x400 y checklist: `docs/curseforge/`. Cada archivo subido necesita changelog (`CHANGELOG.md`).
+- Ajustes de máquina (`org.gradle.java.home`, `hytaleHomeOverride`) van en `~/.gradle/gradle.properties`, nunca en el repo.
+- No loguear cuerpos de respuesta de login ni datos de usuario (el body trae el `access_token`).

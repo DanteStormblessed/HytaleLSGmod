@@ -1,16 +1,15 @@
 {
-    "Group": "HytaleModding",
-    "Name": "LsgPlugin",
-    "Version": "0.0.1",
-    "Description": "LifeSyncGames Plugin - Claim rewards by doing real life activities",
+    "Group": "LifeSyncGames",
+    "Name": "LifeSyncGamesMod",
+    "Version": "1.0.0",
+    "Description": "LifeSync-Games Mod - Redeem in-game rewards with points earned from real-life activities",
     "Authors": [
         {
             "Name": "DanteStormblessed",
-            "Email": "[EMAIL_ADDRESS]",
-            "Url": "https://www.youtube.com/@DanteStormblessed"
+            "Url": "https://interaction-lab.cl/"
         }
     ],
-    "Website": "https://www.youtube.com/@DanteStormblessed",
+    "Website": "https://interaction-lab.cl/",
     "DisabledByDefault": false,
     "IncludesAssetPack": true,
     "Dependencies": {

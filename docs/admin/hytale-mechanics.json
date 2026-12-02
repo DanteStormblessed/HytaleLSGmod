@@ -1,0 +1,92 @@
+{
+  "mechanics": [
+    {
+      "name": "Pocion de Super Regeneracion de Vida",
+      "description": "Recupera tu vida a toda velocidad durante 20 s. (75 pts Dimension Afectiva)",
+      "type": "health",
+      "options": {
+        "reward_id": 1,
+        "attribute_id": 3,
+        "cost_amount": 75,
+        "item_id": "Potion_Health_SuperRegen"
+      }
+    },
+    {
+      "name": "Pocion de Super Regeneracion de Mana",
+      "description": "Mana y energia de firma en constante recarga. (50 pts Dimension Mental)",
+      "type": "buff",
+      "options": {
+        "reward_id": 2,
+        "attribute_id": 4,
+        "cost_amount": 50,
+        "item_id": "Potion_Mana_SuperRegen"
+      }
+    },
+    {
+      "name": "Pocion de Super Regeneracion de Stamina",
+      "description": "Corre, escala y esquiva casi sin cansarte. (50 pts Dimension Fisica)",
+      "type": "buff",
+      "options": {
+        "reward_id": 3,
+        "attribute_id": 2,
+        "cost_amount": 50,
+        "item_id": "Potion_Stamina_SuperRegen"
+      }
+    },
+    {
+      "name": "Arandanos Benditos",
+      "description": "Mas salto y velocidad, envuelto en destellos dorados. (40 pts Dimension Fisica)",
+      "type": "speed",
+      "options": {
+        "reward_id": 4,
+        "attribute_id": 2,
+        "cost_amount": 40,
+        "item_id": "Food_Blessed_Blueberries"
+      }
+    },
+    {
+      "name": "Yelmo del Juramento",
+      "description": "Yelmo de placas vivas con un visor de luz azul. (100 pts Dimension Mental)",
+      "type": "buff",
+      "options": {
+        "reward_id": 5,
+        "attribute_id": 4,
+        "cost_amount": 100,
+        "item_id": "Armor_Oathsworn_Head"
+      }
+    },
+    {
+      "name": "Coraza del Juramento",
+      "description": "La pieza mas resistente de la armadura. (100 pts Dimension Afectiva)",
+      "type": "buff",
+      "options": {
+        "reward_id": 6,
+        "attribute_id": 3,
+        "cost_amount": 100,
+        "item_id": "Armor_Oathsworn_Chest"
+      }
+    },
+    {
+      "name": "Guanteletes del Juramento",
+      "description": "Guanteletes de placas vivas. (100 pts Dimension Social)",
+      "type": "buff",
+      "options": {
+        "reward_id": 7,
+        "attribute_id": 1,
+        "cost_amount": 100,
+        "item_id": "Armor_Oathsworn_Hands"
+      }
+    },
+    {
+      "name": "Grebas del Juramento",
+      "description": "Grebas con vetas de luz azul. (100 pts Dimension Fisica)",
+      "type": "buff",
+      "options": {
+        "reward_id": 8,
+        "attribute_id": 2,
+        "cost_amount": 100,
+        "item_id": "Armor_Oathsworn_Legs"
+      }
+    }
+  ]
+}

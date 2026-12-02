@@ -587,9 +587,8 @@ public class LsgMainPage extends InteractiveCustomUIPage<LsgMainPage.PageEventDa
         loading.set("#RedeemButton.Disabled", true);
         sendUpdate(loading, false);
 
-        String reason = "Canje en Hytale: " + reward.name();
-        apiClient.adjustPlayerPoints(session.getAccessToken(), session.getPlayer().getId(),
-                        dimension.getAttributeId(), "DEBIT", reward.cost(), reason)
+        apiClient.redeemReward(session.getAccessToken(), session.getPlayer().getId(), reward,
+                        LsgPlugin.getConfig().get().getAppVideogameName())
                 .thenRun(() -> {
                     giveItem(reward.itemId());
                     profile.addRedemption(reward.itemId(), reward.name(), reward.cost());

@@ -212,8 +212,7 @@ public class LsgAppClient {
 
             JsonObject mechanic = new JsonObject();
             mechanic.addProperty("name", r.name());
-            mechanic.addProperty("description", r.shortDescription()
-                    + " (" + r.cost() + " pts " + r.dimension().getDisplayName() + ")");
+            mechanic.addProperty("description", r.mechanicDescription());
             mechanic.addProperty("type", r.mechanicType());
             mechanic.add("options", options);
             mechanics.add(mechanic);

@@ -1,10 +1,13 @@
 package dev.hytalemodding.api;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import dev.hytalemodding.LsgPlugin;
 import dev.hytalemodding.config.LsgConfig;
 import dev.hytalemodding.models.LoginResponse;
+import dev.hytalemodding.rewards.LsgReward;
 
 import java.net.URI;
 import java.net.URLEncoder;
@@ -67,13 +70,6 @@ public class LsgApiClient {
 
     public CompletableFuture<LoginResponse> login(String username, String password) {
         String authUrl = getAuthBaseUrl() + "/login";
-        System.out.println("[LSG ApiClient] ==================================================");
-        System.out.println("[LSG ApiClient] Iniciando peticion POST a: " + authUrl);
-        System.out.println("[LSG ApiClient] Username: '" + username + "' (longitud: " + (username != null ? username.length() : 0) + ")");
-        System.out.println("[LSG ApiClient] Password longitud: " + (password != null ? password.length() : 0));
-        if (password != null && password.matches("^\\*+$")) {
-            System.err.println("[LSG ApiClient] [ALERTA] La contrasena recibida son literalmente asteriscos ('*')!");
-        }
 
         String formData = "grant_type=password" +
                 "&username=" + URLEncoder.encode(username, StandardCharsets.UTF_8) +
@@ -89,14 +85,12 @@ public class LsgApiClient {
 
         return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(response -> {
-                    System.out.println("[LSG ApiClient] Respuesta recibida -> HTTP " + response.statusCode());
-                    System.out.println("[LSG ApiClient] Body de respuesta: " + response.body());
-                    System.out.println("[LSG ApiClient] ==================================================");
+                    // No se registra el cuerpo: contiene el access_token del jugador.
                     if (response.statusCode() == 200) {
                         return gson.fromJson(response.body(), LoginResponse.class);
                     } else {
                         String errorMsg = extractErrorMessage(response.body(), response.statusCode());
-                        System.err.println("[LSG ApiClient] Error extraido: " + errorMsg);
+                        System.err.println("[LSG ApiClient] Login rechazado (HTTP " + response.statusCode() + "): " + errorMsg);
                         throw new RuntimeException(errorMsg);
                     }
                 });
@@ -175,31 +169,99 @@ public class LsgApiClient {
                 });
     }
 
-    public CompletableFuture<Boolean> adjustPlayerPoints(String accessToken, int playerId, int attributeId, String direction, int amount, String reason) {
-        String url = getCoreApiBaseUrl() + "/players/" + playerId + "/points/adjust";
-        JsonObject json = new JsonObject();
-        json.addProperty("attribute_id", attributeId);
-        json.addProperty("direction", direction);
-        json.addProperty("amount", amount);
-        if (reason != null) {
-            json.addProperty("reason", reason);
-        }
+    /**
+     * Canjea {@code reward} con los puntos de su dimensión usando el mismo endpoint que
+     * LSG Client ({@code POST /videogames/{id}/players/{pid}/redeem}), permitido para el
+     * rol player. Resuelve primero el juego {@code videogameName} y la mecánica cuyo
+     * {@code options.reward_id} coincide; si no existe, falla SIN descontar puntos.
+     */
+    public CompletableFuture<Boolean> redeemReward(String accessToken, int playerId, LsgReward reward, String videogameName) {
+        return findVideogameId(accessToken, videogameName).thenCompose(gameId -> {
+            if (gameId == null) {
+                throw new RuntimeException("El juego '" + videogameName + "' aun no esta registrado en LifeSync-Games.");
+            }
+            return findMechanicId(accessToken, gameId, reward.rewardId()).thenCompose(mmvId -> {
+                if (mmvId == null) {
+                    throw new RuntimeException("Esta recompensa aun no esta habilitada en LifeSync-Games. No se descontaron puntos.");
+                }
+                JsonObject json = new JsonObject();
+                json.addProperty("modifiable_mechanic_videogame_id", mmvId);
+                json.addProperty("attribute_id", reward.dimension().getAttributeId());
+                json.addProperty("amount", reward.cost());
+                JsonObject metadata = new JsonObject();
+                metadata.addProperty("source", "hytale_mod");
+                metadata.addProperty("reward_id", reward.rewardId());
+                metadata.addProperty("item_id", reward.itemId());
+                json.add("metadata", metadata);
 
-        HttpRequest request = authorized(url, accessToken)
-                .header("Content-Type", "application/json")
+                HttpRequest request = authorized(getCoreApiBaseUrl() + "/videogames/" + gameId
+                        + "/players/" + playerId + "/redeem", accessToken)
+                        .header("Content-Type", "application/json")
+                        .header("Accept", "application/json")
+                        .timeout(Duration.ofSeconds(8))
+                        .POST(HttpRequest.BodyPublishers.ofString(json.toString()))
+                        .build();
+                return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+                        .thenApply(response -> {
+                            if (response.statusCode() == 200 || response.statusCode() == 201) return true;
+                            throw new RuntimeException(extractErrorMessage(response.body(), response.statusCode()));
+                        });
+            });
+        });
+    }
+
+    /** ID del videojuego cuyo nombre coincide con {@code name} (exacto o parcial, sin mayúsculas), o null. */
+    public CompletableFuture<Integer> findVideogameId(String accessToken, String name) {
+        // refresh=true: la API local de LSG Client puede tener en caché juegos de otro ambiente.
+        HttpRequest request = authorized(getCoreApiBaseUrl() + "/videogames?refresh=true", accessToken)
                 .header("Accept", "application/json")
-                .timeout(Duration.ofSeconds(6))
-                .POST(HttpRequest.BodyPublishers.ofString(json.toString()))
+                .timeout(Duration.ofSeconds(8))
+                .GET()
                 .build();
-
         return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(response -> {
-                    if (response.statusCode() == 200 || response.statusCode() == 201) {
-                        return true;
-                    } else {
-                        String errorMsg = extractErrorMessage(response.body(), response.statusCode());
-                        throw new RuntimeException(errorMsg);
+                    if (response.statusCode() != 200) {
+                        throw new RuntimeException(extractErrorMessage(response.body(), response.statusCode()));
                     }
+                    String wanted = name.toLowerCase();
+                    Integer partial = null;
+                    for (JsonElement e : gson.fromJson(response.body(), JsonArray.class)) {
+                        JsonObject game = e.getAsJsonObject();
+                        if (!game.has("name") || game.get("name").isJsonNull()) continue;
+                        String gameName = game.get("name").getAsString().toLowerCase();
+                        int id = game.get("id_videogame").getAsInt();
+                        if (gameName.equals(wanted)) return id;
+                        if (partial == null && gameName.contains(wanted)) partial = id;
+                    }
+                    return partial;
+                });
+    }
+
+    /** ID del vínculo mecánica-juego (mmv) cuyo {@code options.reward_id} es {@code rewardId}, o null. */
+    public CompletableFuture<Integer> findMechanicId(String accessToken, int gameId, int rewardId) {
+        HttpRequest request = authorized(getCoreApiBaseUrl() + "/videogames/" + gameId + "/mechanics", accessToken)
+                .header("Accept", "application/json")
+                .timeout(Duration.ofSeconds(8))
+                .GET()
+                .build();
+        return httpClient.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+                .thenApply(response -> {
+                    if (response.statusCode() != 200) {
+                        throw new RuntimeException(extractErrorMessage(response.body(), response.statusCode()));
+                    }
+                    for (JsonElement e : gson.fromJson(response.body(), JsonArray.class)) {
+                        JsonObject mmv = e.getAsJsonObject();
+                        JsonElement options = mmv.get("options");
+                        if (options == null || !options.isJsonObject()) continue;
+                        JsonElement rid = options.getAsJsonObject().get("reward_id");
+                        if (rid == null || !rid.isJsonPrimitive()) continue;
+                        try {
+                            if (rid.getAsInt() == rewardId) {
+                                return mmv.get("id_modifiable_mechanic_videogame").getAsInt();
+                            }
+                        } catch (NumberFormatException ignored) {}
+                    }
+                    return null;
                 });
     }
 
@@ -216,9 +278,14 @@ public class LsgApiClient {
                         return first.getAsJsonObject().get("msg").getAsString();
                     }
                     return detailElement.toString();
+                } else if (detailElement.isJsonObject() && detailElement.getAsJsonObject().has("message")) {
+                    // p. ej. 400 INSUFFICIENT_POINTS de /redeem
+                    return detailElement.getAsJsonObject().get("message").getAsString();
                 }
             }
         } catch (Exception ignored) {}
-        return "Fallo de autenticacion (HTTP " + statusCode + ")";
+        if (statusCode == 401) return "Fallo de autenticacion: inicia sesion de nuevo.";
+        if (statusCode == 403) return "Tu cuenta no tiene permisos para esta accion.";
+        return "Error de LifeSync-Games (HTTP " + statusCode + ")";
     }
 }

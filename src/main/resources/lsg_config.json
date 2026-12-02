@@ -1,7 +1,7 @@
 {
   "EnableWelcomeMessage": true,
-  "AuthUrl": "http://localhost:8001",
-  "CoreApiUrl": "http://localhost:8012",
+  "AuthUrl": "https://lsg.diinf.usach.cl/lsg-auth",
+  "CoreApiUrl": "https://lsg.diinf.usach.cl/lsg-core-api",
   "AppApiUrl": "http://localhost:3333",
   "AppVideogameName": "Hytale",
   "EnableRewardAdapter": true

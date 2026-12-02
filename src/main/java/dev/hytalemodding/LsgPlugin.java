@@ -12,7 +12,7 @@ import dev.hytalemodding.app.LsgRewardAdapter;
 import dev.hytalemodding.armor.LsgOathswornSetBonusSystem;
 import dev.hytalemodding.commands.LsgCommandCollection;
 import dev.hytalemodding.config.LsgConfig;
-import dev.hytalemodding.events.ExampleEvent;
+import dev.hytalemodding.events.LsgWelcomeEvent;
 import dev.hytalemodding.interactions.LsgBlessedJumpInteraction;
 import dev.hytalemodding.profile.LsgProfileStore;
 import dev.hytalemodding.session.LsgConnectionMode;
@@ -66,7 +66,7 @@ public class LsgPlugin extends JavaPlugin {
                         : new LsgLoginPage(playerRef, apiClient));
 
         if (getConfig().get().isEnabledWelcomeMessage()) {
-            this.getEventRegistry().registerGlobal(PlayerReadyEvent.class, ExampleEvent::onPlayerReady);
+            this.getEventRegistry().registerGlobal(PlayerReadyEvent.class, LsgWelcomeEvent::onPlayerReady);
         }
     }
 

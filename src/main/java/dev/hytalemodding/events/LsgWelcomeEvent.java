@@ -7,7 +7,7 @@ import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 
-public class ExampleEvent {
+public class LsgWelcomeEvent {
 
     public static void onPlayerReady(PlayerReadyEvent event) {
         Ref<EntityStore> ref = event.getPlayerRef();
@@ -16,7 +16,7 @@ public class ExampleEvent {
             Store<EntityStore> store = ref.getStore();
             PlayerRef playerRef = store.getComponent(ref, PlayerRef.getComponentType());
             if (playerRef != null) {
-                playerRef.sendMessage(Message.raw("Welcome " + playerRef.getUsername()));
+                playerRef.sendMessage(Message.raw("Bienvenido, " + playerRef.getUsername() + ". Usa la Estatua de LifeSync para canjear tus puntos de LifeSync-Games."));
             }
         }
     }

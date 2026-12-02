@@ -36,4 +36,9 @@ public record LsgReward(
         LsgDimension dimension,
         String mechanicType
 ) {
+
+    /** Descripción de la mecánica en LifeSync-Games (la usan /lsg sync y el export para admins). */
+    public String mechanicDescription() {
+        return shortDescription + " (" + cost + " pts " + dimension.getDisplayName() + ")";
+    }
 }
