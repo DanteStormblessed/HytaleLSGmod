@@ -30,6 +30,8 @@ public class LogoutCommand extends AbstractPlayerCommand {
             @Nonnull World world
     ) {
         LoginResponse removed = LsgSessionManager.getInstance().clearSession(playerRef.getUuid());
+        // Sin esto, el vínculo automático lo volvería a conectar a LSG Client al abrir la Estatua.
+        dev.hytalemodding.session.LsgAutoLink.optOut(playerRef.getUuid());
         if (removed != null) {
             String name = (removed.getPlayer() != null && removed.getPlayer().getName() != null)
                     ? removed.getPlayer().getName()

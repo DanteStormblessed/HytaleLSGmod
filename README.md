@@ -33,6 +33,7 @@ Por defecto el mod usa los servidores oficiales de LifeSync-Games. Se configura 
 | `AppApiUrl` | `http://localhost:3333` | API local de LSG Client |
 | `AppVideogameName` | `Hytale` | Nombre del juego registrado en LSG |
 | `EnableRewardAdapter` | `true` | Recibir canjes del overlay F3 (puerto 7878, solo loopback) |
+| `AutoLinkLsgClient` | `true` | Vincular solo al jugador con la sesion abierta en LSG Client (al entrar y al usar la Estatua). Apagar en servidores con varios jugadores |
 | `EnableWelcomeMessage` | `true` | Mensaje de bienvenida |
 
 Para desarrollo con el backend en Docker local: `AuthUrl = http://localhost:8001`, `CoreApiUrl = http://localhost:8012`.

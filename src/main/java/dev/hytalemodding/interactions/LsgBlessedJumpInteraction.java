@@ -6,7 +6,6 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.protocol.InteractionType;
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.entity.InteractionContext;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.CooldownHandler;
 import com.hypixel.hytale.server.core.modules.interaction.interaction.config.SimpleInstantInteraction;
@@ -19,6 +18,8 @@ import dev.hytalemodding.effects.LsgJumpBonus;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -49,6 +50,17 @@ public class LsgBlessedJumpInteraction extends SimpleInstantInteraction {
     /** Momento (ms) en que expira el bonus de cada jugador; comer otra vez lo renueva. */
     private static final Map<UUID, Long> EXPIRY = new ConcurrentHashMap<>();
 
+    /**
+     * Temporizador propio del mod: HytaleServer.getTaskScheduler() no existe en todas las
+     * versiones del servidor (no está en release). Hilo daemon para no bloquear el apagado;
+     * restore() vuelve al hilo del mundo con world.execute().
+     */
+    private static final ScheduledExecutorService SCHEDULER = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "LSG-BlessedJump");
+        t.setDaemon(true);
+        return t;
+    });
+
     private double jumpMultiplier = 1.2;
     private double durationSeconds = 75.0;
 
@@ -67,7 +79,7 @@ public class LsgBlessedJumpInteraction extends SimpleInstantInteraction {
         long durationMs = (long) (durationSeconds * 1000);
         EXPIRY.put(uuid, System.currentTimeMillis() + durationMs);
 
-        HytaleServer.get().getTaskScheduler().schedule(() -> restore(playerRef), durationMs + 50, TimeUnit.MILLISECONDS);
+        SCHEDULER.schedule(() -> restore(playerRef), durationMs + 50, TimeUnit.MILLISECONDS);
     }
 
     private static void restore(PlayerRef playerRef) {

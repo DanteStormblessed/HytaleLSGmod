@@ -21,6 +21,7 @@ import dev.hytalemodding.LsgPlugin;
 import dev.hytalemodding.api.LsgApiClient;
 import dev.hytalemodding.api.LsgAppClient;
 import dev.hytalemodding.models.LoginResponse;
+import dev.hytalemodding.session.LsgAutoLink;
 import dev.hytalemodding.session.LsgSessionManager;
 import dev.hytalemodding.util.LsgMessage;
 
@@ -52,6 +53,12 @@ public class LsgLoginPage extends InteractiveCustomUIPage<LsgLoginPage.PageEvent
             @Nonnull Store<EntityStore> store
     ) {
         commandBuilder.append("Pages/LsgLogin.ui");
+
+        // Si LSG Client ya tiene sesión (p. ej. se abrió después de entrar al mundo), se vincula
+        // solo y se pasa directo al panel; si no, el jugador usa este formulario como siempre.
+        LsgAutoLink.tryLink(playerRef).thenAccept(linked -> {
+            if (linked) dev.hytalemodding.util.LsgGuiOpener.openMainPage(playerRef, apiClient);
+        });
 
         // Evento al presionar botón Iniciar Sesión
         eventBuilder.addEventBinding(
@@ -88,16 +95,7 @@ public class LsgLoginPage extends InteractiveCustomUIPage<LsgLoginPage.PageEvent
         );
     }
 
-    @Override
-    public void handleDataEvent(
-            @Nonnull Ref<EntityStore> ref,
-            @Nonnull Store<EntityStore> store,
-            @Nonnull String rawData
-    ) {
-        System.out.println("[LSG UI] ==================================================");
-        System.out.println("[LSG UI] RAW JSON RECIBIDO DEL CLIENTE: " + rawData);
-        super.handleDataEvent(ref, store, rawData);
-    }
+    // No se registra el JSON crudo del cliente: incluye usuario y contraseña (@Username, @Password).
 
     @Override
     public void handleDataEvent(
@@ -105,7 +103,6 @@ public class LsgLoginPage extends InteractiveCustomUIPage<LsgLoginPage.PageEvent
             @Nonnull Store<EntityStore> store,
             @Nonnull PageEventData data
     ) {
-        System.out.println("[LSG UI] Evento decodificado: Action=" + data.getAction());
         if ("Cancel".equalsIgnoreCase(data.getAction())) {
             this.close();
             return;

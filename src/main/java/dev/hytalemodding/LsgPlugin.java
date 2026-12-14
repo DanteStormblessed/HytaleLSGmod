@@ -65,9 +65,8 @@ public class LsgPlugin extends JavaPlugin {
                         ? new LsgMainPage(playerRef, apiClient)
                         : new LsgLoginPage(playerRef, apiClient));
 
-        if (getConfig().get().isEnabledWelcomeMessage()) {
-            this.getEventRegistry().registerGlobal(PlayerReadyEvent.class, LsgWelcomeEvent::onPlayerReady);
-        }
+        // Bienvenida (si está activada) y vínculo automático con LSG Client al entrar al mundo.
+        this.getEventRegistry().registerGlobal(PlayerReadyEvent.class, LsgWelcomeEvent::onPlayerReady);
     }
 
     @Override

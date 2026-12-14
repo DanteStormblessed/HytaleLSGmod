@@ -59,7 +59,9 @@ function Invoke-Api([string]$Method, [string]$Url, $JsonBody = $null) {
         $params.ContentType = "application/json; charset=utf-8"
         $params.Body = [Text.Encoding]::UTF8.GetBytes($JsonBody)
     }
-    try { return Invoke-RestMethod @params }
+    # En PowerShell 5.1 Invoke-RestMethod entrega un array JSON como UN solo objeto;
+    # asignarlo y devolverlo lo enumera, asi @(Invoke-Api ...) no queda con arrays anidados.
+    try { $res = Invoke-RestMethod @params; return $res }
     catch {
         $code = $null
         if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode }
@@ -85,7 +87,7 @@ if ($UseLsgClient) {
     $target = "desconocido"
     if (Test-Path $profilePath) { $target = (Get-Content $profilePath -Raw | ConvertFrom-Json).target }
     $me = Invoke-Api GET "$coreUrl/whoami"
-    Write-Host "LSG Client ($target) - sesion: $($me.name) (id $($me.id))" -ForegroundColor Cyan
+    Write-Host "LSG Client ($target) - sesion: $($me.name) (id $($me.id_players), roles: $($me.roles -join ', '))" -ForegroundColor Cyan
 } else {
     $base = $BaseUrl.TrimEnd("/")
     $coreUrl = "$base/lsg-core-api"

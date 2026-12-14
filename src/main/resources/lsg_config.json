@@ -4,5 +4,6 @@
   "CoreApiUrl": "https://lsg.diinf.usach.cl/lsg-core-api",
   "AppApiUrl": "http://localhost:3333",
   "AppVideogameName": "Hytale",
-  "EnableRewardAdapter": true
+  "EnableRewardAdapter": true,
+  "AutoLinkLsgClient": true
 }

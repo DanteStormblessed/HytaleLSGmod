@@ -15,3 +15,6 @@ run/
 # Respaldos de editores de texturas y perfiles generados en ejecucion
 *~
 src/main/resources/profiles/
+
+# Credenciales de cuentas de prueba locales (no subir)
+.local/

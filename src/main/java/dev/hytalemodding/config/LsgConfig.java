@@ -44,6 +44,11 @@ public class LsgConfig {
                 (cfg, b, extra) -> cfg.enableRewardAdapter = b == null || b,
                 (cfg, extra) -> cfg.enableRewardAdapter
             ).add()
+            .append(
+                new KeyedCodec<>("AutoLinkLsgClient", Codec.BOOLEAN),
+                (cfg, b, extra) -> cfg.autoLinkLsgClient = b == null || b,
+                (cfg, extra) -> cfg.autoLinkLsgClient
+            ).add()
             .build();
 
     private boolean enabledWelcomeMessage = true;
@@ -52,6 +57,7 @@ public class LsgConfig {
     private String appApiUrl = DEFAULT_APP_API_URL;
     private String appVideogameName = DEFAULT_APP_VIDEOGAME_NAME;
     private boolean enableRewardAdapter = true;
+    private boolean autoLinkLsgClient = true;
 
     public LsgConfig() {}
 
@@ -82,5 +88,13 @@ public class LsgConfig {
     /** Si es false no se levanta el servidor HTTP que recibe los canjes de LSG Client. */
     public boolean isEnableRewardAdapter() {
         return enableRewardAdapter;
+    }
+
+    /**
+     * Si es true, al entrar al mundo (o al usar la Estatua) el jugador se vincula solo con la
+     * sesión abierta en LSG Client, sin pasar por el login. Apagar en servidores con varios jugadores.
+     */
+    public boolean isAutoLinkLsgClient() {
+        return autoLinkLsgClient;
     }
 }

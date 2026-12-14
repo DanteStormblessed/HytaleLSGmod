@@ -63,6 +63,7 @@ The mod stores a small local profile (portrait choice and redemption history) in
 | `AppApiUrl` | `http://localhost:3333` | LSG Client local API |
 | `AppVideogameName` | `Hytale` | Game name registered in LifeSync-Games |
 | `EnableRewardAdapter` | `true` | Receive redemptions from the LSG Client overlay |
+| `AutoLinkLsgClient` | `true` | Automatically link the player to the session open in LSG Client (on join and when using the Statue). Disable on multiplayer servers |
 | `EnableWelcomeMessage` | `true` | Welcome message on join |
 
 The in-game texts are currently in Spanish.
