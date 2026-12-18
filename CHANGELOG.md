@@ -10,5 +10,5 @@
   3 Super Regeneration potions (Health, Mana, Stamina), Blessed Blueberries and the 4-piece Oathsworn Armor set.
 - Rewards can also be redeemed from the LSG Client overlay (F3); the mod delivers them in-game.
 - Player profile with point balances per dimension and redemption history.
-- Connects to the official LifeSync-Games servers (`https://lsg.diinf.usach.cl`) by default.
+- Connects to the official LifeSync-Games servers (`https://core.lifesyncgames.info`) by default.
 - Built for Hytale release 0.8.1.

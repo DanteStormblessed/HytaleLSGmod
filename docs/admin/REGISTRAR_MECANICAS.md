@@ -52,7 +52,7 @@ Requisitos: Windows con PowerShell, una copia del repositorio y una cuenta con r
    Al final debe aparecer `OK: las 8 mecanicas del juego <ID> estan listas.`
 
 Notas:
-- Por defecto apunta a producción (`https://lsg.diinf.usach.cl`). Para otro servidor se usa `-BaseUrl https://otro-servidor`.
+- Por defecto apunta a producción (`https://core.lifesyncgames.info`). Para otro servidor se usa `-BaseUrl https://otro-servidor`.
 - Con `-UseLsgClient` no pide contraseña: usa la sesión abierta en la app LSG Client y el ambiente que esta tenga
   (Remote API o Local Docker).
 - Es seguro correrlo varias veces: lo que ya existe se informa como "ya existia" y no se toca.
@@ -70,14 +70,14 @@ Notas:
 
 ```bash
 # 1) Token
-TOKEN=$(curl -s -X POST https://lsg.diinf.usach.cl/lsg-auth/login \
+TOKEN=$(curl -s -X POST https://core.lifesyncgames.info/lsg-auth/login \
   -d grant_type=password -d username=USUARIO -d password='CONTRASENA' | jq -r .access_token)
 
 # 2) ID del juego Hytale
-curl -s -H "Authorization: Bearer $TOKEN" https://lsg.diinf.usach.cl/lsg-core-api/videogames | jq '.[] | select(.name=="Hytale")'
+curl -s -H "Authorization: Bearer $TOKEN" https://core.lifesyncgames.info/lsg-core-api/videogames | jq '.[] | select(.name=="Hytale")'
 
 # 3) Registrar (reemplazar <ID>)
-curl -s -X POST https://lsg.diinf.usach.cl/lsg-core-api/videogames/<ID>/mechanics/bulk \
+curl -s -X POST https://core.lifesyncgames.info/lsg-core-api/videogames/<ID>/mechanics/bulk \
   -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
   --data-binary @docs/admin/hytale-mechanics.json
 ```
@@ -85,7 +85,7 @@ curl -s -X POST https://lsg.diinf.usach.cl/lsg-core-api/videogames/<ID>/mechanic
 ## Verificar
 
 ```bash
-curl -s -H "Authorization: Bearer $TOKEN" https://lsg.diinf.usach.cl/lsg-core-api/videogames/<ID>/mechanics
+curl -s -H "Authorization: Bearer $TOKEN" https://core.lifesyncgames.info/lsg-core-api/videogames/<ID>/mechanics
 ```
 
 Cada mecánica debe tener `options.reward_id`, `options.attribute_id` y `options.cost_amount`. Si falta alguno,

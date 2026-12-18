@@ -24,14 +24,14 @@
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\register-mechanics.ps1
-    Registra en produccion (https://lsg.diinf.usach.cl) pidiendo usuario y contrasena.
+    Registra en produccion (https://core.lifesyncgames.info) pidiendo usuario y contrasena.
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\scripts\register-mechanics.ps1 -UseLsgClient
     Registra en el ambiente de LSG Client usando su sesion.
 #>
 param(
-    [string]$BaseUrl = "https://lsg.diinf.usach.cl",
+    [string]$BaseUrl = "https://core.lifesyncgames.info",
     [switch]$UseLsgClient,
     [string]$AppUrl = "http://localhost:3333",
     [string]$GameName = "Hytale",

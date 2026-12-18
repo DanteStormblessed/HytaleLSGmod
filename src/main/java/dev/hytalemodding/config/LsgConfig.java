@@ -6,8 +6,8 @@ import com.hypixel.hytale.codec.builder.BuilderCodec;
 
 public class LsgConfig {
 
-    public static final String DEFAULT_AUTH_URL = "https://lsg.diinf.usach.cl/lsg-auth";
-    public static final String DEFAULT_CORE_API_URL = "https://lsg.diinf.usach.cl/lsg-core-api";
+    public static final String DEFAULT_AUTH_URL = "https://core.lifesyncgames.info/lsg-auth";
+    public static final String DEFAULT_CORE_API_URL = "https://core.lifesyncgames.info/lsg-core-api";
     public static final String DEFAULT_APP_API_URL = "http://localhost:3333";
     /** Puerto fijo en el que LSG Client busca el adaptador del videojuego. */
     public static final int DEFAULT_ADAPTER_PORT = 7878;

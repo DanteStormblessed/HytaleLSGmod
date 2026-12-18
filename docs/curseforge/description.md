@@ -42,7 +42,7 @@ study and social time with points. With this mod you spend those points on items
 
 This mod connects to external services:
 
-- `https://lsg.diinf.usach.cl` (official LifeSync-Games servers) to sign in, read your point balances and
+- `https://core.lifesyncgames.info` (official LifeSync-Games servers) to sign in, read your point balances and
   register redemptions. Your username and password are sent only to this service and are never stored
   by the mod; the session lives in memory until you log out or the server stops.
 - `http://localhost:3333` (the LSG Client app on your own computer), only if you choose "Connect with LSG Client".
@@ -58,8 +58,8 @@ The mod stores a small local profile (portrait choice and redemption history) in
 
 | Key | Default | Purpose |
 |---|---|---|
-| `AuthUrl` | `https://lsg.diinf.usach.cl/lsg-auth` | Authentication service |
-| `CoreApiUrl` | `https://lsg.diinf.usach.cl/lsg-core-api` | Points and rewards API |
+| `AuthUrl` | `https://core.lifesyncgames.info/lsg-auth` | Authentication service |
+| `CoreApiUrl` | `https://core.lifesyncgames.info/lsg-core-api` | Points and rewards API |
 | `AppApiUrl` | `http://localhost:3333` | LSG Client local API |
 | `AppVideogameName` | `Hytale` | Game name registered in LifeSync-Games |
 | `EnableRewardAdapter` | `true` | Receive redemptions from the LSG Client overlay |

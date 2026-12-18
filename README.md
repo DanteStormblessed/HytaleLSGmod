@@ -28,8 +28,8 @@ Por defecto el mod usa los servidores oficiales de LifeSync-Games. Se configura 
 
 | Clave | Por defecto | Uso |
 |---|---|---|
-| `AuthUrl` | `https://lsg.diinf.usach.cl/lsg-auth` | Autenticación |
-| `CoreApiUrl` | `https://lsg.diinf.usach.cl/lsg-core-api` | Puntos y canjes |
+| `AuthUrl` | `https://core.lifesyncgames.info/lsg-auth` | Autenticación |
+| `CoreApiUrl` | `https://core.lifesyncgames.info/lsg-core-api` | Puntos y canjes |
 | `AppApiUrl` | `http://localhost:3333` | API local de LSG Client |
 | `AppVideogameName` | `Hytale` | Nombre del juego registrado en LSG |
 | `EnableRewardAdapter` | `true` | Recibir canjes del overlay F3 (puerto 7878, solo loopback) |

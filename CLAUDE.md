@@ -111,7 +111,7 @@ AuthUrl/CoreApiUrl (prod por defecto)    API local de la app http://localhost:33
 | Ambiente | Cómo se elige | Hytale | Quién puede registrar mecánicas |
 |---|---|---|---|
 | Local Docker | Login de LSG Client -> "Local Docker" (`%APPDATA%\LSG Client\connection-profile.json` = `local`) | ID 26 — recompensas 1–8 registradas (2026-10-21). Armaduras 5–8 renombradas en el lugar a "… del Juramento" / `Armor_Oathsworn_*` (2026-11-07, `PUT` de mecánicas 35–38 y vínculos 38–41) | El usuario (cuenta `developer`) con `/lsg sync` |
-| Producción `https://lsg.diinf.usach.cl` (`/lsg-auth`, `/lsg-core-api`) — **default del mod** | Login -> "Remote API" | ID 75 — recompensas 1–8 registradas con `/lsg sync` (2026-12-01, vínculos mmv 219–226) | El usuario (cuenta con roles `player, researcher`) con `/lsg sync` o `scripts/register-mechanics.ps1 -UseLsgClient` |
+| Producción `https://core.lifesyncgames.info` (`/lsg-auth`, `/lsg-core-api`; migrado desde `lsg.diinf.usach.cl` el 2026-12-18) — **default del mod** | Login -> "Remote API" | ID 75 — recompensas 1–8 registradas con `/lsg sync` (2026-12-01, vínculos mmv 219–226) | El usuario (cuenta con roles `player, researcher`) con `/lsg sync` o `scripts/register-mechanics.ps1 -UseLsgClient` |
 
 - Cada ambiente tiene su propia BD: hay que sincronizar en ambos.
 - Contenedores locales: `lsg_db` (MySQL, BD `db_lsg`), `lsg_auth` (8001), `lsg_core_api` (8012).
